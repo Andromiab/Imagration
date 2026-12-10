@@ -1,0 +1,261 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethiopian Immigration & Citizenship Service (ICS)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fixed Navigation Bar -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="flag-badge">ET</span>
+      <div>
+        <h1>Ethiopian Immigration</h1>
+        <small>Citizenship & Border Control System</small>
+      </div>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#purpose">Purpose</a>
+      <a href="#branches">Region Branches</a>
+      <a href="#map-section">Location Map</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- 1. HOME / HERO SECTION WITH BACKGROUND IMAGE -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="eyebrow">FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA</span>
+      <h2>Modern, Secure & Efficient <span>Immigration Control</span></h2>
+      <p>
+        Facilitating lawful travel, passport issuance, visa processing, residency permits, 
+        and national border security across all regional branches.
+      </p>
+      <div class="hero-actions">
+        <a href="#branches" class="btn btn-primary">Explore Regional Branches</a>
+        <a href="#map-section" class="btn btn-outline">Find Office on Map</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong>12+</strong>
+          <span>Regional & Border Offices</span>
+        </div>
+        <div class="stat-box">
+          <strong>24/7</strong>
+          <span>Digital Border Monitoring</span>
+        </div>
+        <div class="stat-box">
+          <strong>100%</strong>
+          <span>Biometric Verification</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT US SECTION -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">WHO WE ARE</span>
+        <h2>About Ethiopian Immigration & Citizenship Service</h2>
+        <p>
+          The Ethiopian Immigration and Citizenship Service (ICS) is the national authority 
+          responsible for regulating entry and exit, issuing travel documents, and safeguarding 
+          national sovereignty through modern identity management.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>🛂 Passport & Travel Documents</h3>
+          <p>
+            Streamlined e-Passport issuance, renewal, and emergency travel document processing 
+            for Ethiopian citizens at home and abroad.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3>🌍 Visa & Residency Control</h3>
+          <p>
+            Managing e-Visas, work permits, student visas, and permanent residency applications 
+            for international visitors, investors, and diplomats.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3>🛡️ Border Security & Records</h3>
+          <p>
+            Operating advanced biometric checkpoints at Bole International Airport and major 
+            land border crossings to ensure safe and orderly migration.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PURPOSE / MISSION & VISION SECTION -->
+  <section id="purpose" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">OUR MANDATE</span>
+        <h2>Purpose & Core Objectives</h2>
+      </div>
+
+      <div class="purpose-layout">
+[12/10/2026 10:54 AM] Augment yourself with AI!! discussion: <div class="purpose-box">
+          <h3>🎯 Our Mission</h3>
+          <p>
+            To deliver transparent, technology-driven immigration and vital registration services 
+            while protecting national security and upholding international human rights standards.
+          </p>
+        </div>
+        <div class="purpose-box">
+          <h3>🔭 Our Vision</h3>
+          <p>
+            To become a model smart-border and digital identity institution in Africa by 2030, 
+            ensuring seamless service delivery for every citizen and visitor.
+          </p>
+        </div>
+        <div class="purpose-box">
+          <h3>⚖️ Core Principles</h3>
+          <ul>
+            <li>Integrity, accountability, and zero tolerance for corruption</li>
+            <li>Rapid digital service delivery across all regions</li>
+            <li>Strict data privacy and biometric security</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE REGION BRANCHES SECTION -->
+  <section id="branches" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">NATIONWIDE NETWORK</span>
+        <h2>Regional Immigration Branches</h2>
+        <p>Filter by region or click any branch card to inspect office photos, services, and map location.</p>
+      </div>
+
+      <!-- Region Filter Buttons -->
+      <div class="filter-bar" id="regionFilters">
+        <button class="filter-btn active" data-region="all">All Branches</button>
+        <button class="filter-btn" data-region="Addis Ababa">Addis Ababa (HQ)</button>
+        <button class="filter-btn" data-region="Amhara">Amhara</button>
+        <button class="filter-btn" data-region="Oromia">Oromia</button>
+        <button class="filter-btn" data-region="Tigray">Tigray</button>
+        <button class="filter-btn" data-region="Sidama">Sidama</button>
+        <button class="filter-btn" data-region="Dire Dawa">Dire Dawa</button>
+      </div>
+
+      <!-- Interactive Branch Cards Grid (Populated by JS) -->
+      <div class="branches-grid" id="branchesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Modal for Branch Image & Details -->
+  <div class="modal" id="branchModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
+      <div class="modal-body">
+        <div class="modal-image-wrapper">
+          <img id="modalImg" src="" alt="Branch Image" />
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+        <div class="modal-info">
+          <span class="tag" id="modalRegion">Region</span>
+          <h3 id="modalTitle">Branch Title</h3>
+          <p id="modalDesc">Description</p>
+          <ul class="modal-meta">
+            <li><strong>Address:</strong> <span id="modalAddress"></span></li>
+            <li><strong>Working Hours:</strong> <span id="modalHours"></span></li>
+            <li><strong>Phone:</strong> <span id="modalPhone"></span></li>
+            <li><strong>Services:</strong> <span id="modalServices"></span></li>
+          </ul>
+          <button class="btn btn-primary" id="modalMapBtn">View on Google Map Below</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. GOOGLE MAP LOCATION SECTION -->
+  <section id="map-section" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">OFFICE LOCATOR</span>
+        <h2>Immigration Head Office & Branch Map</h2>
+        <p>Select a branch below to switch the live Google Map view.</p>
+      </div>
+
+      <div class="map-controls" id="mapSelector"></div>
+
+      <div class="map-wrapper">
+        <iframe
+          id="googleMapFrame"
+          title="Ethiopian Immigration Office Location"
+          src="https://www.google.com/maps?q=Immigration+and+Citizenship+Service+Addis+Ababa+Ethiopia&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+   <!-- 6. CONTACT US SECTION -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">GET IN TOUCH</span>
+        <h2>Contact Immigration Control</h2>
+        <p>Have questions about passport status, visa extensions, or regional appointments? Send us a message.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Headquarters Information</h3>
+          <p><strong>📍 Main Office:</strong> Churchill Avenue, Near Tikur Anbessa, Addis Ababa, Ethiopia</p>
+          <p><strong>📞 Hotline:</strong> 8133 (Toll-Free) / +251 11 155 3899</p>
+          <p><strong>✉️ Email:</strong> support@ics.gov.et</p>
+          <p><strong>🕒 Office Hours:</strong> Monday – Friday, 8:30 AM – 5:30 PM EAT</p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <input type="text" id="fullName" placeholder="Full Name" required />
+            <input type="email" id="email" placeholder="Email Address" required />
+          </div>
+          <div class="form-row">
+            <select id="branchSelect" required>
+              <option value="">Select Target Regional Branch</option>
+              <option value="Addis Ababa HQ">Addis Ababa (Headquarters)</option>
+              <option value="Bahir Dar Branch">Bahir Dar (Amhara)</option>
+              <option value="Adama Branch">Adama (Oromia)</option>
+              <option value="Mekelle Branch">Mekelle (Tigray)</option>
+              <option value="Hawassa Branch">Hawassa (Sidama)</option>
+              <option value="Dire Dawa Branch">Dire Dawa Administration</option>
+            </select>
+            <input type="text" id="subject" placeholder="Subject (e.g., Passport Renewal)" required />
+          </div>
+          <textarea id="message" rows="4" placeholder="Write your inquiry or application reference number..." required></textarea>
+          <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+          <p id="formFeedback" class="form-feedback"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Ethiopian Immigration & Citizenship Service (ICS). All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
